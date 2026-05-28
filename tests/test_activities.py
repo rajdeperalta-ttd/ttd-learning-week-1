@@ -4,6 +4,7 @@ from src import app as app_module
 def test_get_activities_returns_seeded_activities(client):
     # Arrange
     expected_activity = "Chess Club"
+    expected_schedule = "Fridays, 3:30 PM - 5:00 PM"
 
     # Act
     response = client.get("/activities")
@@ -12,7 +13,7 @@ def test_get_activities_returns_seeded_activities(client):
     # Assert
     assert response.status_code == 200
     assert expected_activity in payload
-    assert payload[expected_activity]["schedule"] == app_module.activities[expected_activity]["schedule"]
+    assert payload[expected_activity]["schedule"] == expected_schedule
 
 
 def test_signup_adds_new_participant(client):
