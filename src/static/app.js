@@ -4,6 +4,15 @@ document.addEventListener("DOMContentLoaded", () => {
   const signupForm = document.getElementById("signup-form");
   const messageDiv = document.getElementById("message");
 
+  function escapeHtml(value) {
+    return String(value)
+      .replaceAll("&", "&amp;")
+      .replaceAll("<", "&lt;")
+      .replaceAll(">", "&gt;")
+      .replaceAll('"', "&quot;")
+      .replaceAll("'", "&#39;");
+  }
+
   // Function to fetch activities from API
   async function fetchActivities() {
     try {
@@ -29,10 +38,14 @@ document.addEventListener("DOMContentLoaded", () => {
         const spotsLeft = details.max_participants - details.participants.length;
         const participantItems = details.participants
           .map(
-            (participant) =>
-              `<li class="participant-item"><span class="participant-email">${participant}</span><button type="button" class="participant-delete" data-activity="${encodeURIComponent(
+            (participant) => {
+              const safeParticipant = escapeHtml(participant);
+              const safeName = escapeHtml(name);
+
+              return `<li class="participant-item"><span class="participant-email">${safeParticipant}</span><button type="button" class="participant-delete" data-activity="${encodeURIComponent(
                 name
-              )}" data-email="${encodeURIComponent(participant)}" aria-label="Unregister ${participant} from ${name}" title="Unregister participant">✕</button></li>`
+              )}" data-email="${encodeURIComponent(participant)}" aria-label="Unregister ${safeParticipant} from ${safeName}" title="Unregister participant">✕</button></li>`;
+            }
           )
           .join("");
         const participantsSection = details.participants.length
